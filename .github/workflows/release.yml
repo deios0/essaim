@@ -24,7 +24,7 @@ env:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, deios-ci]  # GitHub-hosted jobs are billing-blocked; ccode-hub scripts/gh-runner-dispatch.py
     steps:
       - uses: actions/checkout@v4
 
@@ -42,6 +42,10 @@ jobs:
       # we publish them — a cheap fail-closed guard against a corrupt upload.
       - name: verify checksums
         run: cd dist && sha256sum -c SHA256SUMS
+
+      # gh is preinstalled on ubuntu-latest but not on a bare Debian/Ubuntu runner.
+      - name: ensure gh
+        run: command -v gh || (sudo apt-get update -qq && sudo apt-get install -y -qq gh)
 
       # Create the GitHub Release for this tag and upload every dist/ asset
       # (the six binaries + SHA256SUMS). gh is preinstalled on ubuntu-latest.

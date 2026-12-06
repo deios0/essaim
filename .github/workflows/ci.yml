@@ -7,7 +7,7 @@ env:
   GOTOOLCHAIN: local
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, deios-ci]  # GitHub-hosted jobs are billing-blocked; ccode-hub scripts/gh-runner-dispatch.py
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
